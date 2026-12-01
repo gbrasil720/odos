@@ -1,0 +1,55 @@
+.sg-merchandising { margin: 0; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.sg-merchandising-shelf { display: grid; grid-template-rows: auto 1fr auto; }
+.sg-merchandising-svg { display: block; width: 100%; height: auto; padding: 4px 6px 0; box-sizing: border-box; }
+
+.sg-merchandising-pack path { fill: #3A3A41; }
+.sg-merchandising-pack.is-mm path { fill: var(--yellow); }
+.sg-merchandising-pack.is-ca path { fill: #6E6E76; }
+.sg-merchandising-band { fill: rgba(11, 11, 12, .28); }
+
+.sg-merchandising-tag rect { fill: #1C1C20; stroke: #34343A; transition: fill .3s ease, stroke .3s ease; }
+.sg-merchandising-tag text { fill: var(--faint); font: 700 11.5px 'Manrope', sans-serif; text-anchor: middle; font-variant-numeric: tabular-nums; transition: fill .3s ease; }
+.sg-merchandising-tag.is-read rect { fill: #24242A; stroke: var(--ink); }
+.sg-merchandising-tag.is-read text { fill: var(--ink); }
+.sg-merchandising-tag.is-flag rect { stroke: var(--bad); }
+.sg-merchandising-tag.is-flag text { fill: var(--bad); }
+.sg-merchandising-flag rect { fill: rgba(255, 122, 107, .14); }
+.sg-merchandising-flag text { fill: var(--bad); font: 700 11px 'Manrope', sans-serif; text-anchor: middle; }
+.sg-merchandising-flag { animation: sg-merchandising-in .35s var(--ease) both; }
+
+.sg-merchandising-box { opacity: 0; transition: opacity .35s var(--ease); }
+.sg-merchandising-box.is-on { opacity: 1; }
+.sg-merchandising-box > rect:first-child { fill: none; stroke: rgba(242, 240, 234, .75); stroke-width: 1.5; }
+.sg-merchandising-box.is-mm > rect:first-child { stroke: var(--yellow); stroke-width: 2; }
+.sg-merchandising-chip { fill: #0B0B0C; }
+.sg-merchandising-box text { fill: var(--ink); font: 800 11px 'Manrope', sans-serif; }
+.sg-merchandising-box.is-mm text { fill: var(--yellow); }
+
+.sg-merchandising-scan { stroke: var(--yellow); stroke-width: 2; opacity: .85; transition: transform .52s linear; }
+
+.sg-merchandising-crew { list-style: none; margin: 0; padding: 10px 14px 12px; display: flex; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--line); }
+.sg-merchandising-crew li { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); background: var(--raise-2); border-radius: 99px; padding: 6px 12px; }
+.sg-merchandising-crew b { color: var(--ink); font-weight: 700; }
+.sg-merchandising-crew i { width: 7px; height: 7px; border-radius: 99px; background: var(--faint); flex: none; }
+.sg-merchandising-crew i.is-ok { background: var(--ok); }
+.sg-merchandising-crew i.is-warn { background: var(--yellow); }
+
+.sg-merchandising-found { align-content: start; padding: 18px; }
+.sg-merchandising-big { display: flex; align-items: baseline; gap: 10px; }
+.sg-merchandising-big b { font-size: clamp(40px, 4vw, 56px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; min-width: 2ch; }
+.sg-merchandising-big span { color: var(--muted); font-size: 14px; }
+.sg-merchandising-share { display: flex; height: 10px; border-radius: 99px; overflow: hidden; background: #2A2A30; }
+.sg-merchandising-share i { display: block; height: 100%; transition: width .45s var(--ease); }
+.sg-merchandising-share i.is-mm, .sg-merchandising-dot.is-mm { background: var(--yellow); }
+.sg-merchandising-share i.is-ca, .sg-merchandising-dot.is-ca { background: #6E6E76; }
+.sg-merchandising-share i.is-ot, .sg-merchandising-dot.is-ot { background: #3A3A41; }
+.sg-merchandising-dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 8px; vertical-align: -1px; }
+.sg-merchandising-diag { font-size: 13.5px; color: var(--muted); background: rgba(255, 196, 0, .07); box-shadow: inset 0 0 0 1px rgba(255, 196, 0, .22); border-radius: 10px; padding: 10px 12px; opacity: .25; transition: opacity .5s ease; }
+.sg-merchandising-diag.is-on { opacity: 1; }
+.sg-merchandising-diag b { display: block; color: var(--yellow); font-weight: 750; margin-bottom: 2px; }
+
+@keyframes sg-merchandising-in { from { opacity: 0; transform: translateY(4px); } }
+
+@media (max-width: 900px) {
+  .sg-merchandising { grid-template-columns: minmax(0, 1fr); }
+}

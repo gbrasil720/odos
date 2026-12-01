@@ -1,0 +1,10 @@
+node_modules
+dist
+.DS_Store
+# impeccable runtime artifacts (screenshots, mocks, build state)
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/build/
+.impeccable/questions/
+.impeccable/config.local.json
+.impeccable/hook.cache.json
