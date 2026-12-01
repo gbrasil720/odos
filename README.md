@@ -9,5 +9,5 @@ Vite + React. `npm install && npm run dev`, abre `http://localhost:5173`.
 - Símbolos: `public/brand-odos/marks/*.webp`. As folhas originais e os scripts de extração/limpeza (`extract.py`, `square_mark.py`) estão em `public/brand-odos/`.
 - Explorações antigas continuam em `/?v=index`.
 
-Deploy: é uma SPA com rotas por caminho. No Firebase Hosting, adicione o rewrite `{"source": "**", "destination": "/index.html"}`.
+Deploy: Cloudflare Workers (`wrangler.jsonc`). Build `npm run build`, deploy `npx wrangler deploy`. As rotas por caminho (`/tms` etc.) caem no `index.html` via `not_found_handling: single-page-application`.
 Pendente: preço dos módulos além do Rastreamento (R$ 60/mês por veículo).
